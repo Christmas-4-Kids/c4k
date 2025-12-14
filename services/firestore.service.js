@@ -31,6 +31,7 @@ export const fetchRules = httpsCallable(functions, "fetchRules")
 export const syncMailchimpVolunteers = httpsCallable(functions, "syncMailchimpVolunteers")
 export const updateVolunteerCheckedIn = httpsCallable(functions, "updateVolunteerCheckedIn")
 export const fetchSchedule = httpsCallable(functions, "fetchSchedule")
+export const fetchEmergencyContacts = httpsCallable(functions, "fetchEmergencyContacts")
 export const textVolunteers = httpsCallable(functions, "textVolunteers")
 
 export const db = getFirestore()

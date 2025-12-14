@@ -8,6 +8,7 @@ import { syncMailchimpVolunteers, updateVolunteerCheckedIn } from "../services/f
 import ChaperoneListCard from "../components/ChaperoneListCard"
 import { useVolunteers, Volunteer } from "../context/volunteer.context"
 import { C4kText } from "../components/C4kText"
+import { VolunteerType, isVolunteerType } from "../utils/volunteerTypes"
 
 import { NavigationProp } from "@react-navigation/native"
 
@@ -37,29 +38,30 @@ export const ChaperoneList = ({ navigation }: { navigation: NavigationProp<any> 
   }
 
   const filterVolunteerType = (volunteerType: string, searchFilters: SearchFilters) => {
-    const volunteerTypesToFilter = []
     const useChaperoneFilters = searchFilters.allDay || searchFilters.evening || searchFilters.lebanon || searchFilters.sunday || searchFilters.admin || searchFilters.driver
     if (!useChaperoneFilters) return true
 
-    if (searchFilters.allDay) {
-      volunteerTypesToFilter.push("2024_ALL_DAY_CHAPERONE")
+    // Check each filter using backwards-compatible helper
+    if (searchFilters.allDay && isVolunteerType(volunteerType, VolunteerType.ALL_DAY_CHAPERONE)) {
+      return true
     }
-    if (searchFilters.evening) {
-      volunteerTypesToFilter.push("2024_EVENING_CHAPERONE")
+    if (searchFilters.evening && isVolunteerType(volunteerType, VolunteerType.EVENING_CHAPERONE)) {
+      return true
     }
-    if (searchFilters.lebanon) {
-      volunteerTypesToFilter.push("2024_LEBANON_CHAPERONE")
+    if (searchFilters.lebanon && isVolunteerType(volunteerType, VolunteerType.LEBANON_CHAPERONE)) {
+      return true
     }
-    if (searchFilters.sunday) {
-      volunteerTypesToFilter.push("2024_SUNDAY_CHAPERONE")
+    if (searchFilters.sunday && isVolunteerType(volunteerType, VolunteerType.SUNDAY_CHAPERONE)) {
+      return true
     }
-    if (searchFilters.admin) {
-      volunteerTypesToFilter.push("2024_ADMIN")
+    if (searchFilters.admin && isVolunteerType(volunteerType, VolunteerType.ADMIN)) {
+      return true
     }
-    if (searchFilters.driver) {
-      volunteerTypesToFilter.push("2024_DRIVER")
+    if (searchFilters.driver && isVolunteerType(volunteerType, VolunteerType.DRIVER)) {
+      return true
     }
-    return volunteerTypesToFilter.includes(volunteerType)
+
+    return false
   }
 
   const filterCheckedIn = (checkedIn: boolean, searchFilters: SearchFilters) => {

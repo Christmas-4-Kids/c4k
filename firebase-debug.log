@@ -1,0 +1,24 @@
+[debug] [2025-12-14T20:29:13.132Z] ----------------------------------------------------------------------
+[debug] [2025-12-14T20:29:13.134Z] Command:       /Users/cbush/.nvm/versions/node/v22.14.0/bin/node /Users/cbush/.nvm/versions/node/v22.14.0/bin/firebase apps:create ANDROID com.c4k.shoppingmanager
+[debug] [2025-12-14T20:29:13.134Z] CLI Version:   15.0.0
+[debug] [2025-12-14T20:29:13.134Z] Platform:      darwin
+[debug] [2025-12-14T20:29:13.134Z] Node Version:  v22.14.0
+[debug] [2025-12-14T20:29:13.134Z] Time:          Sun Dec 14 2025 14:29:13 GMT-0600 (Central Standard Time)
+[debug] [2025-12-14T20:29:13.134Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2025-12-14T20:29:13.229Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2025-12-14T20:29:13.229Z] > authorizing via signed-in user (connerbush@gmail.com)
+[info] Create your ANDROID app in project c4k-events:
+[debug] [2025-12-14T20:29:19.512Z] Checked if tokens are valid: true, expires at: 1765747724997
+[debug] [2025-12-14T20:29:19.512Z] Checked if tokens are valid: true, expires at: 1765747724997
+[debug] [2025-12-14T20:29:19.514Z] >>> [apiv2][query] POST https://firebase.googleapis.com/v1beta1/projects/c4k-events/androidApps [none]
+[debug] [2025-12-14T20:29:19.514Z] >>> [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/c4k-events/androidApps {"displayName":"com.c4k.shoppingmanager","packageName":"c4k"}
+[debug] [2025-12-14T20:29:19.758Z] <<< [apiv2][status] POST https://firebase.googleapis.com/v1beta1/projects/c4k-events/androidApps 400
+[debug] [2025-12-14T20:29:19.758Z] <<< [apiv2][body] POST https://firebase.googleapis.com/v1beta1/projects/c4k-events/androidApps {"error":{"code":400,"message":"Request contains an invalid argument.","status":"INVALID_ARGUMENT"}}
+[debug] [2025-12-14T20:29:19.758Z] Request to https://firebase.googleapis.com/v1beta1/projects/c4k-events/androidApps had HTTP Error: 400, Request contains an invalid argument.
+[debug] [2025-12-14T20:29:19.866Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/c4k-events/androidApps had HTTP Error: 400, Request contains an invalid argument.
+    at responseToError (/Users/cbush/.nvm/versions/node/v22.14.0/lib/node_modules/firebase-tools/lib/responseToError.js:53:12)
+    at RetryOperation._fn (/Users/cbush/.nvm/versions/node/v22.14.0/lib/node_modules/firebase-tools/lib/apiv2.js:322:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[error] 
+[error] Error: Failed to create Android app for project c4k-events. See firebase-debug.log for more info.

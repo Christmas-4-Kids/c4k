@@ -25,6 +25,61 @@ PODS:
     - ExpoModulesCore
   - Expo (49.0.23):
     - ExpoModulesCore
+  - expo-dev-client (2.4.13):
+    - EXManifests
+    - expo-dev-launcher
+    - expo-dev-menu
+    - expo-dev-menu-interface
+    - EXUpdatesInterface
+  - expo-dev-launcher (2.4.15):
+    - EXManifests
+    - expo-dev-launcher/Main (= 2.4.15)
+    - expo-dev-menu
+    - expo-dev-menu-interface
+    - ExpoModulesCore
+    - EXUpdatesInterface
+    - RCT-Folly (= 2021.07.22.00)
+    - React-Core
+    - React-RCTAppDelegate
+  - expo-dev-launcher/Main (2.4.15):
+    - EXManifests
+    - expo-dev-launcher/Unsafe
+    - expo-dev-menu
+    - expo-dev-menu-interface
+    - ExpoModulesCore
+    - EXUpdatesInterface
+    - RCT-Folly (= 2021.07.22.00)
+    - React-Core
+    - React-RCTAppDelegate
+  - expo-dev-launcher/Unsafe (2.4.15):
+    - EXManifests
+    - expo-dev-menu
+    - expo-dev-menu-interface
+    - ExpoModulesCore
+    - EXUpdatesInterface
+    - RCT-Folly (= 2021.07.22.00)
+    - React-Core
+    - React-RCTAppDelegate
+  - expo-dev-menu (3.2.4):
+    - expo-dev-menu/Main (= 3.2.4)
+    - RCT-Folly (= 2021.07.22.00)
+    - React-Core
+  - expo-dev-menu-interface (1.3.0)
+  - expo-dev-menu/Main (3.2.4):
+    - EXManifests
+    - expo-dev-menu-interface
+    - expo-dev-menu/Vendored
+    - ExpoModulesCore
+    - RCT-Folly (= 2021.07.22.00)
+    - React-Core
+  - expo-dev-menu/SafeAreaView (3.2.4):
+    - ExpoModulesCore
+    - RCT-Folly (= 2021.07.22.00)
+    - React-Core
+  - expo-dev-menu/Vendored (3.2.4):
+    - expo-dev-menu/SafeAreaView
+    - RCT-Folly (= 2021.07.22.00)
+    - React-Core
   - ExpoDevice (5.4.0):
     - ExpoModulesCore
   - ExpoKeepAwake (12.3.0):
@@ -503,6 +558,10 @@ DEPENDENCIES:
   - EXJSONUtils (from `../node_modules/expo-json-utils/ios`)
   - EXManifests (from `../node_modules/expo-manifests/ios`)
   - Expo (from `../node_modules/expo`)
+  - expo-dev-client (from `../node_modules/expo-dev-client/ios`)
+  - expo-dev-launcher (from `../node_modules/expo-dev-launcher`)
+  - expo-dev-menu (from `../node_modules/expo-dev-menu`)
+  - expo-dev-menu-interface (from `../node_modules/expo-dev-menu-interface/ios`)
   - ExpoDevice (from `../node_modules/expo-device/ios`)
   - ExpoKeepAwake (from `../node_modules/expo-keep-awake/ios`)
   - ExpoModulesCore (from `../node_modules/expo-modules-core`)
@@ -588,6 +647,14 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-manifests/ios"
   Expo:
     :path: "../node_modules/expo"
+  expo-dev-client:
+    :path: "../node_modules/expo-dev-client/ios"
+  expo-dev-launcher:
+    :path: "../node_modules/expo-dev-launcher"
+  expo-dev-menu:
+    :path: "../node_modules/expo-dev-menu"
+  expo-dev-menu-interface:
+    :path: "../node_modules/expo-dev-menu-interface/ios"
   ExpoDevice:
     :path: "../node_modules/expo-device/ios"
   ExpoKeepAwake:
@@ -693,23 +760,27 @@ SPEC CHECKSUMS:
   ASN1Decoder: 91cb1d781b5a178ea7375b2f1519e2bdaaa4c427
   boost: 7dcd2de282d72e344012f7d6564d024930a6a440
   DoubleConversion: 5189b271737e1565bdce30deb4a08d647e3f5f54
-  EASClient: 49f8ea858204eb4844d9fb386e5fb7920aee2e30
-  EXApplication: 042aa2e3f05258a16962ea1a9914bf288db9c9a1
-  EXBarCodeScanner: 44783bf0be375ab18a838dcfef29dd648397000a
-  EXConstants: ce5bbea779da8031ac818c36bea41b10e14d04e1
-  EXFileSystem: f8b838a880254de42a5a7da20ed5ce12e2697c1b
-  EXFont: 738c44c390953ebcbab075a4848bfbef025fd9ee
-  EXImageLoader: 34b214f9387e98f3c73989f15d8d5b399c9ab3f7
+  EASClient: 847b2cedcc7f85900ebd54c53531b88aa41873d1
+  EXApplication: aa0fc96f297b984950f2ca8d64c5a326403a0b29
+  EXBarCodeScanner: 21fc547982d7a3496dad343c895b09257d0aed70
+  EXConstants: e7d8d1bec9a20242b4f92a9d66967c3904e0dcd0
+  EXFileSystem: 1aeed803248e2b62c5cde8b8d8c6cb1525fc40c1
+  EXFont: aa39b3f790e2b3188986ac5e8684cf6003c00a18
+  EXImageLoader: 2c79db9355756be7494a2257648235ee47dc0f9c
   EXJSONUtils: 6802be4282d42b97c51682468ddc1026a06f8276
-  EXManifests: cf66451b11b2c2f6464917528d792759f7fd6ce0
-  Expo: ba9abdf444dc6d2c05a82c4c1b51a2400beb6167
-  ExpoDevice: 1c1b0c9cad96c292c1de73948649cfd654b2b3c0
-  ExpoKeepAwake: be4cbd52d9b177cde0fd66daa1913afa3161fc1d
-  ExpoModulesCore: cf14fc49a3d5df3ed3cf2a38fc758d073bfd1c13
-  ExpoWebBrowser: 2c788f9c07718a780fe6d8bf2f6195c47609faaa
-  EXSplashScreen: c0e7f2d4a640f3b875808ed0b88575538daf6d82
+  EXManifests: bb8592a34f5339c860b6c4bc71ad583d490374fb
+  Expo: 7bde63b84d4f6502de1e7963182333f39bedbf94
+  expo-dev-client: 3902515adf9d7a59e63600f16095649bef48378b
+  expo-dev-launcher: 02fc55fccaee6d2a97ee1c739a0e4946090e4b37
+  expo-dev-menu: cc50dfc09a654cb5d74ac3482f0c49ca1268117d
+  expo-dev-menu-interface: 22ea9639725e26dfebcb16ea631ddec660827374
+  ExpoDevice: 0333baa899c09213c1c6cb3d1a1b2061fb00594c
+  ExpoKeepAwake: 8ab1087501f5ccb91146447756b787575b13f13e
+  ExpoModulesCore: 3312621274fbba06fe382a37d8218a43cd522823
+  ExpoWebBrowser: 025c51f93c6a04beb169388877918de64ccae171
+  EXSplashScreen: 84a7d9a965a2203e138528326fc3a511818e3fd1
   EXStructuredHeaders: 324cc3130571d2696357fafd8be7fd9a0b5fdf6e
-  EXUpdates: 59d641d0873236c76ef987917c32de8c210333ea
+  EXUpdates: 46fc021f5368f542dd0a409a1fd88543b76fb1e0
   EXUpdatesInterface: 82ed48d417cdcd376c12ca1c2ce390d35500bed6
   FBLazyVector: f91d538f197fa71a7d5b77ec2069d49550c0eb96
   FBReactNativeSpec: b13d1c23d6ed82d6b66aad7a253edf8ba76c4a4c
@@ -721,22 +792,22 @@ SPEC CHECKSUMS:
   ReachabilitySwift: 32793e867593cfc1177f5d16491e3a197d2fccda
   React: 66caa2a8192a35d7ba466a5fdf5dc06ee4a5f6dd
   React-callinvoker: e5b55e46894c2dd1bcdc19d4f82b0f7f631d1237
-  React-Codegen: b02d7681fe73f1d5c1771d63e455dbe1820a7ab5
-  React-Core: 8f82a39eedb4ef69fe87213dd9ee94ff1486ec55
-  React-CoreModules: 893e7c5eed1ef8fe9e1ee1d913581c946e55b305
-  React-cxxreact: aa2a58d826b08afb9cf062e0f14f51aa606dd133
+  React-Codegen: 5c8959e1fa0e3a4dada1455eccc6563baf77d6fa
+  React-Core: 548efc64f9a1ed8383744ce7573f698a26f9075d
+  React-CoreModules: bf11beabbb819dfaf2362f639cec34b03812cf0e
+  React-cxxreact: 3dabe559d40fbd531e6e1fcd8fcc7bd7ec4f32b7
   React-debug: abc6213dcb9eafcf5242cbb194fef4c70c91871f
   React-jsc: 663d1bb8400d751370f39b639e2e5f58fdebc2e2
-  React-jsi: c59ecc480de0d02348b4625c86e9ff947eaf9cd8
-  React-jsiexecutor: 542a507e6d3985fda431c614fd456aebf59bdc66
+  React-jsi: 1d29ecd246401b5c1c34030876eefad44425cd8d
+  React-jsiexecutor: 8cd19744be49b31a5dda07919caa62d9a2dcc481
   React-jsinspector: de0198127395fec3058140a20c045167f761bb16
-  React-logger: dc3a2b174d79c2da635059212747d8d929b54e06
-  react-native-safe-area-context: 36cc67648134e89465663b8172336a19eeda493d
-  React-NativeModulesApple: 57ad574ee6d21ed097463ef885a188218129db8e
+  React-logger: 13a8b7094f27626adf648a8458e842e27fa70e13
+  react-native-safe-area-context: f998d7c030d9c89b0a745f8466f1f988478d822e
+  React-NativeModulesApple: c7aacf6aaf7807429fb9fc6b577738edf4e959e7
   React-perflogger: 43287389ea08993c300897a46f95cfac04bb6c1a
   React-RCTActionSheet: 923afe77f9bb89da7c1f98e2730bfc9dde0eed6d
   React-RCTAnimation: afd4d94c5e1f731e32ac99800850be06564ac642
-  React-RCTAppDelegate: 7ad5dac79625f1f63a98b2a96350de0a839932b6
+  React-RCTAppDelegate: bda6a1c1bb64009fef585a679c36da8336a034d7
   React-RCTBlob: 0bf5bcd267a0fd641ac06bb963da2993715a3827
   React-RCTImage: 867de82a17630a08a3fa64b0cd6677dd19bf6eaf
   React-RCTLinking: 885dde8bc5d397c3e72c76315f1f9b5030b3a70e
@@ -746,14 +817,14 @@ SPEC CHECKSUMS:
   React-RCTVibration: de6b7218e415d82788e0965f278dddb2ef88b372
   React-rncore: f0d8c23481a6c263a343fa7fd3816d943754b720
   React-runtimeexecutor: 2b2c09edbca4c9a667428e8c93959f66b3b53140
-  React-runtimescheduler: 5c9f2880c51b760c10887fa5e81d24fe59253137
-  React-utils: 372b83030a74347331636909278bf0a60ec30d59
-  ReactCommon: 98b9165c65f7d8cd488ca6bd177e81a8c90cd028
-  RNCAsyncStorage: ddc4ee162bfd41b0d2c68bf2d95acd81dd7f1f93
-  RNGestureHandler: c0d04458598fcb26052494ae23dda8f8f5162b13
-  RNReanimated: 3ffa3d63576ecd26a4f8772d03029cccaf41b5d7
-  RNScreens: 50ffe2fa2342eabb2d0afbe19f7c1af286bc7fb3
-  RNSVG: 53c661b76829783cdaf9b7a57258f3d3b4c28315
+  React-runtimescheduler: 8024f18eafeed711d9238ab580849340d06cb241
+  React-utils: a4a93189d0daacb5e8215250dc87907ff303744a
+  ReactCommon: 5e7adf0ad887d242d42bdbff55189f39d59b4685
+  RNCAsyncStorage: d74501eeac0371fb58b3643704451a11b760af80
+  RNGestureHandler: 627182485becfd74f122c83f93cce2be20c2e8c8
+  RNReanimated: 775b3442640cbee726c53ef3acf372683fed97a3
+  RNScreens: 39db1910d2ea9ae885dcda43086818e9f8b714d0
+  RNSVG: 67c430ac7a54043cac37f6bd7bc94f8e22d8a64a
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   Yoga: d0003f849d2b5224c072cef6568b540d8bb15cd3
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5

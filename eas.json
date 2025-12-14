@@ -8,16 +8,28 @@
       "distribution": "internal",
       "ios": {
         "simulator": true
-      }
+      },
+      "node": "20.18.0"
     },
     "development": {
       "developmentClient": true,
-      "distribution": "internal"
+      "distribution": "internal",
+      "node": "20.18.0"
     },
     "preview": {
-      "distribution": "internal"
+      "distribution": "internal",
+      "node": "20.18.0"
     },
-    "production": {}
+    "production": {
+      "node": "20.18.0"
+    },
+    "firebase": {
+      "distribution": "internal",
+      "node": "20.18.0",
+      "android": {
+        "buildType": "apk"
+      }
+    }
   },
   "submit": {
     "production": {}

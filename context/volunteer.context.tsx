@@ -41,32 +41,36 @@ const VolunteerContext = React.createContext<UserContext>({
 })
 
 const createVolunteer = (firestoreVolunteer: any) => {
+  const firstName = (firestoreVolunteer.firstName || "").trim()
+  const lastName = (firestoreVolunteer.lastName || "").trim()
+  const lastNameLower = (firestoreVolunteer.lastNameLower || "").trim()
+
   const volunteer: Volunteer = {
-    checkedIn: firestoreVolunteer.checkedIn,
-    driversLicense: firestoreVolunteer.driversLicense,
-    email: firestoreVolunteer.email,
-    emailLower: firestoreVolunteer.emailLower,
-    firstName: firestoreVolunteer.firstName.trim(),
-    lastName: firestoreVolunteer.lastName.trim(),
-    lastNameLower: firestoreVolunteer.lastNameLower.trim(),
-    fullName: firestoreVolunteer.firstName.toLowerCase().trim() + " " + firestoreVolunteer.lastNameLower.trim(),
-    lastUpdated: firestoreVolunteer.lastUpdated,
-    mailchimpMemberId: firestoreVolunteer.mailchimpMemberId,
-    medical: firestoreVolunteer.medical,
-    phoneNumber: firestoreVolunteer.phoneNumber,
-    spanish: firestoreVolunteer.spanish,
-    verified: firestoreVolunteer.verified,
-    volunteerType: firestoreVolunteer.volunteerType,
+    checkedIn: firestoreVolunteer.checkedIn || false,
+    driversLicense: firestoreVolunteer.driversLicense || "",
+    email: firestoreVolunteer.email || "",
+    emailLower: firestoreVolunteer.emailLower || "",
+    firstName,
+    lastName,
+    lastNameLower,
+    fullName: firstName.toLowerCase() + " " + lastNameLower,
+    lastUpdated: firestoreVolunteer.lastUpdated || "",
+    mailchimpMemberId: firestoreVolunteer.mailchimpMemberId || "",
+    medical: firestoreVolunteer.medical || "",
+    phoneNumber: firestoreVolunteer.phoneNumber || "",
+    spanish: firestoreVolunteer.spanish || "",
+    verified: firestoreVolunteer.verified || false,
+    volunteerType: firestoreVolunteer.volunteerType || "",
     address: {
-      addr1: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.addr1,
-      addr2: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.addr2,
-      city: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.city,
-      country: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.country,
-      state: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.state,
-      zip: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.zip,
+      addr1: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.addr1 || "",
+      addr2: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.addr2 || "",
+      city: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.city || "",
+      country: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.country || "",
+      state: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.state || "",
+      zip: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.ADDRESS?.zip || "",
     },
-    comments: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.COMMENTS,
-    driver: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.DRIVER,
+    comments: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.COMMENTS || "",
+    driver: firestoreVolunteer.mailchimpMemberInfo?.merge_fields?.DRIVER || "",
   }
   return volunteer
 }

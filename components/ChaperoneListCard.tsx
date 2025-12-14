@@ -6,25 +6,7 @@ import { Volunteer } from "../context/volunteer.context"
 import BigList from "react-native-big-list"
 import { updateVolunteerCheckedIn } from "../services/firestore.service"
 import { C4kText } from "./C4kText"
-
-const getVolunteerType = (volunteerType: string) => {
-  switch (volunteerType) {
-    case "2024_ADMIN":
-      return "Organizer"
-    case "2024_ALL_DAY_CHAPERONE":
-      return "All Day Chaperone"
-    case "2024_EVENING_CHAPERONE":
-      return "Evening Chaperone"
-    case "2024_LEBANON_CHAPERONE":
-      return "Lebanon Chaperone"
-    case "2024_SUNDAY_CHAPERONE":
-      return "Sunday Chaperone"
-    case "2024_DRIVER":
-      return "Driver"
-    default:
-      return "Unknown"
-  }
-}
+import { getVolunteerTypeDisplayName } from "../utils/volunteerTypes"
 
 const VolunteerItem = (props: {
   volunteer: Volunteer | null | undefined
@@ -54,7 +36,7 @@ const VolunteerItem = (props: {
         </View>
         <View style={{ flexDirection: "column", alignItems: "flex-start", width: "68%" }}>
           <C4kText style={styles.chaperoneListItemName}>{`${volunteer?.firstName} ${volunteer?.lastName}`}</C4kText>
-          <C4kText style={styles.chaperoneListItemVolunteerType}>{getVolunteerType(volunteer?.volunteerType ?? "")}</C4kText>
+          <C4kText style={styles.chaperoneListItemVolunteerType}>{getVolunteerTypeDisplayName(volunteer?.volunteerType ?? "")}</C4kText>
         </View>
         <View style={{ flexDirection: "row", alignContent: "flex-end" }}>
           {volunteer?.spanish === "Yes" ? <C4kText style={styles.searchFilterPillTextOn}>Esp</C4kText> : null}
@@ -115,7 +97,7 @@ const ChaperoneListCard = (props: ChaperoneListCardProps) => {
                 <C4kText style={[styles.userCardName]}>{modalVolunteer?.fullName}</C4kText>
               </View>
             </View>
-            <C4kText style={[styles.chaperoneListItemVolunteerType, { marginTop: -5 }]}>{getVolunteerType(modalVolunteer?.volunteerType ?? "")}</C4kText>
+            <C4kText style={[styles.chaperoneListItemVolunteerType, { marginTop: -5 }]}>{getVolunteerTypeDisplayName(modalVolunteer?.volunteerType ?? "")}</C4kText>
             <View style={styles.userCardDivider}></View>
             <View style={styles.volunteerCardInfoRow}>
               <C4kText style={styles.volunteerCardInfoText}>

@@ -4,9 +4,12 @@ import { Card } from "./Card"
 import { useStyles } from "../context/styles.context"
 import { FontAwesome5 } from "@expo/vector-icons"
 import { C4kText } from "./C4kText"
+import { useEmergencyContacts } from "../context/emergencyContacts.context"
 
 export const EmergencyContactsCard = () => {
   const { styles } = useStyles()
+  const { emergencyContacts } = useEmergencyContacts()
+
   return (
     <Card overrideStyles={styles.emergencyContactsCard}>
       <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ flexGrow: 1 }}>
@@ -27,76 +30,24 @@ export const EmergencyContactsCard = () => {
           </C4kText>
         </View>
         <View style={styles.emergencyContactsCardBody}>
-          <View style={styles.emergencyContactRow}>
-            <View style={styles.emergencyContact}>
-              <C4kText style={styles.emergencyContactNameText}>Linda O’Connell</C4kText>
-              <C4kText style={styles.emergencyContactTitleText}>C4K President</C4kText>
-            </View>
-            <FontAwesome5
-              name="phone-alt"
-              size={8}
-              color="#FFF"
-              style={{ backgroundColor: "#23A57F", borderRadius: 3, padding: 5, margin: 5 }}
-              onPress={() => Linking.openURL("tel://6153478659")}
-            />
-          </View>
-
-          <View style={styles.emergencyContactDivider}></View>
-          <View style={styles.emergencyContactRow}>
-            <View style={styles.emergencyContact}>
-              <C4kText style={styles.emergencyContactNameText}>Elisha Payne</C4kText>
-              <C4kText style={styles.emergencyContactTitleText}>All Day Coordinator</C4kText>
-            </View>
-            <FontAwesome5
-              name="phone-alt"
-              size={8}
-              color="#FFF"
-              style={{ backgroundColor: "#23A57F", borderRadius: 3, padding: 5, margin: 5 }}
-              onPress={() => Linking.openURL("tel://6156813471")}
-            />
-          </View>
-          <View style={styles.emergencyContactDivider}></View>
-          <View style={styles.emergencyContactRow}>
-            <View style={styles.emergencyContact}>
-              <C4kText style={styles.emergencyContactNameText}>DeAnne Redman</C4kText>
-              <C4kText style={styles.emergencyContactTitleText}>Evening Coordinator</C4kText>
-            </View>
-            <FontAwesome5
-              name="phone-alt"
-              size={8}
-              color="#FFF"
-              style={{ backgroundColor: "#23A57F", borderRadius: 3, padding: 5, margin: 5 }}
-              onPress={() => Linking.openURL("tel://6155196199")}
-            />
-          </View>
-          <View style={styles.emergencyContactDivider}></View>
-          <View style={styles.emergencyContactRow}>
-            <View style={styles.emergencyContact}>
-              <C4kText style={styles.emergencyContactNameText}>Pat Nabors</C4kText>
-              <C4kText style={styles.emergencyContactTitleText}>Lebanon Coordinator</C4kText>
-            </View>
-            <FontAwesome5
-              name="phone-alt"
-              size={8}
-              color="#FFF"
-              style={{ backgroundColor: "#23A57F", borderRadius: 3, padding: 5, margin: 5 }}
-              onPress={() => Linking.openURL("tel://6159695847")}
-            />
-          </View>
-          <View style={styles.emergencyContactDivider}></View>
-          <View style={styles.emergencyContactRow}>
-            <View style={styles.emergencyContact}>
-              <C4kText style={styles.emergencyContactNameText}>Sue Morrison</C4kText>
-              <C4kText style={styles.emergencyContactTitleText}>Sunday Coordinator</C4kText>
-            </View>
-            <FontAwesome5
-              name="phone-alt"
-              size={8}
-              color="#FFF"
-              style={{ backgroundColor: "#23A57F", borderRadius: 3, padding: 5, margin: 5 }}
-              onPress={() => Linking.openURL("tel://8034953267")}
-            />
-          </View>
+          {emergencyContacts.map((contact, index) => (
+            <React.Fragment key={contact.id}>
+              {index > 0 && <View style={styles.emergencyContactDivider}></View>}
+              <View style={styles.emergencyContactRow}>
+                <View style={styles.emergencyContact}>
+                  <C4kText style={styles.emergencyContactNameText}>{contact.name}</C4kText>
+                  <C4kText style={styles.emergencyContactTitleText}>{contact.title}</C4kText>
+                </View>
+                <FontAwesome5
+                  name="phone-alt"
+                  size={8}
+                  color="#FFF"
+                  style={{ backgroundColor: "#23A57F", borderRadius: 3, padding: 5, margin: 5 }}
+                  onPress={() => Linking.openURL(`tel://${contact.phoneNumber}`)}
+                />
+              </View>
+            </React.Fragment>
+          ))}
         </View>
       </ScrollView>
     </Card>

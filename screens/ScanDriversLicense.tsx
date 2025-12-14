@@ -7,6 +7,7 @@ import { Card } from "../components/Card"
 import { AntDesign } from "@expo/vector-icons"
 import { updateVolunteerCheckedIn } from "../services/firestore.service"
 import { C4kText } from "../components/C4kText"
+import { getVolunteerTypeDisplayName } from "../utils/volunteerTypes"
 
 const licenseCodeToVolunteerMap: Map<string, string> = new Map([
   ["Given Name", "firstName"],
@@ -113,24 +114,7 @@ const pdf417Map: Map<string, string> = new Map([
   ["ZVA", "Court Restriction Code"],
 ])
 
-const getVolunteerType = (volunteerType: string) => {
-  switch (volunteerType) {
-    case "2024_ADMIN":
-      return "Organizer"
-    case "2024_ALL_DAY_CHAPERONE":
-      return "All Day Chaperone"
-    case "2024_EVENING_CHAPERONE":
-      return "Evening Chaperone"
-    case "2024_LEBANON_CHAPERONE":
-      return "Lebanon Chaperone"
-    case "2024_SUNDAY_CHAPERONE":
-      return "Sunday Chaperone"
-    case "2024_DRIVER":
-      return "Driver"
-    default:
-      return "Unknown"
-  }
-}
+// Removed - now using getVolunteerTypeDisplayName from utils/volunteerTypes
 
 export const ScanDriversLicense = ({ }) => {
   const [hasPermission, setHasPermission] = useState<boolean | null>(null)

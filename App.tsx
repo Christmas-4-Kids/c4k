@@ -8,6 +8,7 @@ import Navigation from "./navigation"
 import { useFonts } from "expo-font"
 import StylesProvider from "./context/styles.context"
 import VolunteerProvider from "./context/volunteer.context"
+import EmergencyContactsProvider from "./context/emergencyContacts.context"
 import { GestureHandlerRootView } from "react-native-gesture-handler"
 import AssetsProvider from "./context/assets.context"
 
@@ -27,12 +28,14 @@ export default function App() {
         <SafeAreaProvider>
           <UserProvider>
             <VolunteerProvider>
-              <StylesProvider>
-                <AssetsProvider>
-                  <Navigation />
-                  <StatusBar />
-                </AssetsProvider>
-              </StylesProvider>
+              <EmergencyContactsProvider>
+                <StylesProvider>
+                  <AssetsProvider>
+                    <Navigation />
+                    <StatusBar />
+                  </AssetsProvider>
+                </StylesProvider>
+              </EmergencyContactsProvider>
             </VolunteerProvider>
           </UserProvider>
         </SafeAreaProvider>

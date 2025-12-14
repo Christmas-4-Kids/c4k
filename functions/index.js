@@ -2,14 +2,11 @@ const { onCall } = require("firebase-functions/v2/https")
 const { onSchedule } = require("firebase-functions/v2/scheduler")
 const mailchimp = require("@mailchimp/mailchimp_marketing")
 const twilio = require("twilio")
-const { initializeApp, cert } = require('firebase-admin/app')
+const { initializeApp } = require('firebase-admin/app')
 const { getFirestore } = require('firebase-admin/firestore')
 
-const serviceAccount = require('./c4k-events-04b84e537d1b.json')
-
-initializeApp({
-  credential: cert(serviceAccount)
-})
+// Use Application Default Credentials (the service account the function runs as)
+initializeApp()
 
 const db = getFirestore()
 
@@ -51,11 +48,12 @@ exports.checkIfRegistered = onCall(async (request, context) => {
   console.log('request', request)
   const email = request.data
   console.log('email', email)
-  const allDayChaperonesListId = process.env.MAILCHIMP_ALLDAYCHAPERONESLISTID
-  const driversListId = process.env.MAILCHIMP_DRIVERSLISTID
-  const eveningChaperonesListId = process.env.MAILCHIMP_EVENINGCHAPERONESLISTID
-  const lebanonChaperonesListId = process.env.MAILCHIMP_LEBANONCHAPERONESLISTID
-  const sundayChaperonesListId = process.env.MAILCHIMP_SUNDAYCHAPERONESLISTID
+  // 2025 list IDs - hardcoded
+  const allDayChaperonesListId = 'c90b731773'
+  const driversListId = '1977bf8592'
+  const eveningChaperonesListId = 'bd143a66cb'
+  const lebanonChaperonesListId = 'fcfae90a19'
+  const sundayChaperonesListId = '2659dc9563'
   const memberListIds = [allDayChaperonesListId, driversListId, eveningChaperonesListId, lebanonChaperonesListId, sundayChaperonesListId]
 
   const response = await mailchimp.searchMembers.search(email)
@@ -73,7 +71,7 @@ exports.createMailchimpUserInFirestore = onCall(async ({ data: mailchimpMember }
   }
   const volunteer = createVolunteer(mailchimpMember)
   const firestoreVolunteer = await db.collection("volunteers").doc(mailchimpMember.id).get()
-  if (firestoreVolunteer) {
+  if (firestoreVolunteer.exists) {
     volunteer.checkedIn = firestoreVolunteer.data().checkedIn
   }
   let documentRef = db.doc("volunteers/" + mailchimpMember.id)
@@ -166,6 +164,23 @@ exports.fetchSchedule = onCall(async () => {
   return events
 })
 
+exports.fetchEmergencyContacts = onCall(async () => {
+  let contacts = []
+  await db
+    .collection("emergencyContacts")
+    .orderBy("order")
+    .get()
+    .then((querySnapshot) => {
+      querySnapshot.forEach((doc) => {
+        const data = doc.data()
+        if (data.active !== false) {
+          contacts.push(data)
+        }
+      })
+    })
+  return contacts
+})
+
 exports.scheduledFunction = onSchedule("every 5 minutes", async (context) => {
   try {
     await syncVolunteersFromMailchimp()
@@ -186,22 +201,31 @@ const syncVolunteersFromMailchimp = async () => {
       mailchimpVolunteers.set(volunteer.id, volunteer)
     }
   }
-  // get all mailchimp users for all 4 list ids
+  // get all mailchimp users for all 5 list ids (2025 lists)
   try {
     const opts = { count: 1000 }
-    const { members: allDayList } = await mailchimp.lists.getListMembersInfo(process.env.MAILCHIMP_ALLDAYCHAPERONESLISTID, opts)
+    // 2025 list IDs - hardcoded temporarily
+    const listIds = {
+      allDay: 'c90b731773',
+      evening: 'bd143a66cb',
+      lebanon: 'fcfae90a19',
+      sunday: '2659dc9563',
+      drivers: '1977bf8592'
+    }
+
+    const { members: allDayList } = await mailchimp.lists.getListMembersInfo(listIds.allDay, opts)
     console.log(`got ${allDayList.length} all day chaps`)
     mapMailchimpVolunteers(allDayList)
-    const { members: eveningList } = await mailchimp.lists.getListMembersInfo(process.env.MAILCHIMP_EVENINGCHAPERONESLISTID, opts)
+    const { members: eveningList } = await mailchimp.lists.getListMembersInfo(listIds.evening, opts)
     console.log(`got ${eveningList.length} evening chaps`)
     mapMailchimpVolunteers(eveningList)
-    const { members: lebanonList } = await mailchimp.lists.getListMembersInfo(process.env.MAILCHIMP_LEBANONCHAPERONESLISTID, opts)
+    const { members: lebanonList } = await mailchimp.lists.getListMembersInfo(listIds.lebanon, opts)
     console.log(`got ${lebanonList.length} lebanon chaps`)
     mapMailchimpVolunteers(lebanonList)
-    const { members: sundayList } = await mailchimp.lists.getListMembersInfo(process.env.MAILCHIMP_SUNDAYCHAPERONESLISTID, opts)
+    const { members: sundayList } = await mailchimp.lists.getListMembersInfo(listIds.sunday, opts)
     console.log(`got ${sundayList.length} sunday chaps`)
     mapMailchimpVolunteers(sundayList)
-    const { members: driversList } = await mailchimp.lists.getListMembersInfo(process.env.MAILCHIMP_DRIVERSLISTID, opts)
+    const { members: driversList } = await mailchimp.lists.getListMembersInfo(listIds.drivers, opts)
     console.log(`got ${driversList.length} drivers`)
     mapMailchimpVolunteers(driversList)
   } catch (err) {
@@ -254,15 +278,16 @@ const syncVolunteersFromMailchimp = async () => {
 
 const getVolunteerType = (mailchimpMember) => {
   const listId = mailchimpMember.list_id
-  if (listId === process.env.MAILCHIMP_ALLDAYCHAPERONESLISTID) {
+  // 2025 list IDs - hardcoded
+  if (listId === 'c90b731773') {
     return "2024_ALL_DAY_CHAPERONE"
-  } else if (listId === process.env.MAILCHIMP_EVENINGCHAPERONESLISTID) {
+  } else if (listId === 'bd143a66cb') {
     return "2024_EVENING_CHAPERONE"
-  } else if (listId === process.env.MAILCHIMP_LEBANONCHAPERONESLISTID) {
+  } else if (listId === 'fcfae90a19') {
     return "2024_LEBANON_CHAPERONE"
-  } else if (listId === process.env.MAILCHIMP_SUNDAYCHAPERONESLISTID) {
+  } else if (listId === '2659dc9563') {
     return "2024_SUNDAY_CHAPERONE"
-  } else if (listId === process.env.MAILCHIMP_DRIVERSLISTID) {
+  } else if (listId === '1977bf8592') {
     return "2024_DRIVER"
   } else {
     if (mailchimpMember.email_address.toLowerCase() === "c4kchaperones@gmail.com") {
