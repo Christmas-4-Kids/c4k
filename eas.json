@@ -9,23 +9,26 @@
       "ios": {
         "simulator": true
       },
-      "node": "20.18.0"
+      "node": "20.19.4"
     },
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "node": "20.18.0"
+      "node": "20.19.4"
     },
     "preview": {
       "distribution": "internal",
-      "node": "20.18.0"
+      "node": "20.19.4"
     },
     "production": {
-      "node": "20.18.0"
+      "node": "20.19.4",
+      "ios": {
+        "image": "macos-sonoma-14.6-xcode-16.1"
+      }
     },
     "firebase": {
       "distribution": "internal",
-      "node": "20.18.0",
+      "node": "20.19.4",
       "android": {
         "buildType": "apk"
       }
