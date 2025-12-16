@@ -125,6 +125,15 @@ export const ScanDriversLicense = ({ }) => {
   const { styles } = useStyles()
   const { volunteers } = useVolunteers()
   const [dlMatches, setDlMatches] = useState<string[]>([])
+  
+  // Reset state when screen loses focus
+  useEffect(() => {
+    if (!isFocused) {
+      setScanned(false)
+      setVolunteerMatches([])
+      setDlMatches([])
+    }
+  }, [isFocused])
 
   const handleBarCodeScanned = ({ type, data }: { type: string; data: string }) => {
     setScanned(true)
@@ -144,16 +153,44 @@ export const ScanDriversLicense = ({ }) => {
       const volunteerProperty = licenseCodeToVolunteerMap.get(licenseProperty ?? "")
       volunteerProperties.set(volunteerProperty ?? "", value.toLowerCase().trim())
     }
+    
+    const firstName = volunteerProperties.get("firstName")
+    const lastName = volunteerProperties.get("lastName")
+    const dlNumber = volunteerProperties.get("driversLicense")
+    
+    // Log what we extracted for debugging
+    console.log('Extracted from barcode:', { firstName, lastName, dlNumber })
+    
+    // Safety check: Don't match if we have no valid identifiers
+    if (!firstName && !lastName && !dlNumber) {
+      console.warn('No valid identifiers extracted from barcode')
+      setVolunteerMatches([])
+      return
+    }
+    
     let matches: Volunteer[] = []
     let driversLicenseMatches: any[] | ((prevState: never[]) => never[]) = []
     for (const volunteer of volunteers) {
-      if ((volunteer.firstName.toLowerCase() === volunteerProperties.get("firstName") && volunteer.lastNameLower === volunteerProperties.get("lastName")) || (volunteer.driversLicense?.trim() && volunteer.driversLicense?.trim().length > 2 && volunteer.driversLicense?.trim() === volunteerProperties.get("driversLicense")?.trim())) {
+      // Match by name (both must be present and match)
+      const nameMatch = firstName && lastName && 
+                       volunteer.firstName.toLowerCase() === firstName && 
+                       volunteer.lastNameLower === lastName
+      
+      // Match by DL (must be present and > 2 chars)
+      const dlMatch = dlNumber && dlNumber.length > 2 && 
+                     volunteer.driversLicense?.trim() && 
+                     volunteer.driversLicense.trim().length > 2 && 
+                     volunteer.driversLicense.trim() === dlNumber.trim()
+      
+      if (nameMatch || dlMatch) {
         matches = [...matches, volunteer]
-        if ((volunteer.driversLicense?.trim() && volunteer.driversLicense?.trim().length > 2 && volunteer.driversLicense?.trim() === volunteerProperties.get("driversLicense")?.trim())) {
-          driversLicenseMatches = [...driversLicenseMatches, volunteerProperties.get("driversLicense")?.trim()]
+        if (dlMatch) {
+          driversLicenseMatches = [...driversLicenseMatches, dlNumber.trim()]
         }
       }
     }
+    
+    console.log(`Found ${matches.length} matches`)
     setDlMatches(driversLicenseMatches)
     setVolunteerMatches(matches)
   }
@@ -257,13 +294,13 @@ export const ScanDriversLicense = ({ }) => {
         </View>
       </Modal>
       {isFocused && !scanned && (
-        <CameraView 
+        <CameraView
           facing="back"
-          onBarcodeScanned={handleBarCodeScanned} 
+          onBarcodeScanned={handleBarCodeScanned}
           barcodeScannerSettings={{
             barcodeTypes: ["pdf417", "code128", "code39", "code93", "ean13", "ean8", "upc_a", "upc_e"],
           }}
-          style={{ flex: 1 }} 
+          style={{ flex: 1 }}
         />
       )}
     </View>
