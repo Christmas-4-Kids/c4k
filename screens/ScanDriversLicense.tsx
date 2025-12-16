@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react"
 import { View, Text, Pressable, Modal, StyleSheet } from "react-native"
 import { CameraView, useCameraPermissions } from "expo-camera"
+import { useIsFocused } from "@react-navigation/native"
 import { useStyles } from "../context/styles.context"
 import { useVolunteers, Volunteer } from "../context/volunteer.context"
 import { Card } from "../components/Card"
@@ -117,6 +118,7 @@ const pdf417Map: Map<string, string> = new Map([
 // Removed - now using getVolunteerTypeDisplayName from utils/volunteerTypes
 
 export const ScanDriversLicense = ({ }) => {
+  const isFocused = useIsFocused()
   const [permission, requestPermission] = useCameraPermissions()
   const [scanned, setScanned] = useState(false)
   const [volunteerMatches, setVolunteerMatches] = useState<Volunteer[]>([])
@@ -254,7 +256,7 @@ export const ScanDriversLicense = ({ }) => {
           </Card>
         </View>
       </Modal>
-      {!scanned && (
+      {isFocused && !scanned && (
         <CameraView 
           facing="back"
           onBarcodeScanned={handleBarCodeScanned} 
