@@ -123,11 +123,14 @@ export const ScanDriversLicense = ({ }) => {
   const { styles } = useStyles()
   const { volunteers } = useVolunteers()
   const [dlMatches, setDlMatches] = useState<string[]>([])
+  const [matchedIds, setMatchedIds] = useState<string[]>([])
 
   useEffect(() => {
-    const volunteerMatchesIds = volunteerMatches.map((v) => v.mailchimpMemberId)
-    setVolunteerMatches(volunteers.filter((v) => volunteerMatchesIds.includes(v.mailchimpMemberId)))
-  }, [volunteers])
+    // Update volunteer matches with fresh data when volunteers change
+    if (matchedIds.length > 0) {
+      setVolunteerMatches(volunteers.filter((v) => matchedIds.includes(v.mailchimpMemberId)))
+    }
+  }, [volunteers, matchedIds])
 
   const handleBarCodeScanned = ({ type, data }: { type: string; data: string }) => {
     setScanned(true)
@@ -158,6 +161,7 @@ export const ScanDriversLicense = ({ }) => {
       }
     }
     setDlMatches(driversLicenseMatches)
+    setMatchedIds(matches.map(m => m.mailchimpMemberId))
     setVolunteerMatches(matches)
   }
 
