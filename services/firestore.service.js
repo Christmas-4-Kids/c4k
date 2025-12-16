@@ -33,5 +33,6 @@ export const updateVolunteerCheckedIn = httpsCallable(functions, "updateVoluntee
 export const fetchSchedule = httpsCallable(functions, "fetchSchedule")
 export const fetchEmergencyContacts = httpsCallable(functions, "fetchEmergencyContacts")
 export const textVolunteers = httpsCallable(functions, "textVolunteers")
+export const restoreCheckIns = httpsCallable(functions, "restoreCheckIns")
 
 export const db = getFirestore()
