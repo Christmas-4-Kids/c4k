@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react"
-import { View, Text, Pressable, Modal } from "react-native"
-import { BarCodeScanner } from "expo-barcode-scanner"
+import { View, Text, Pressable, Modal, StyleSheet } from "react-native"
+import { CameraView, useCameraPermissions } from "expo-camera"
 import { useStyles } from "../context/styles.context"
 import { useVolunteers, Volunteer } from "../context/volunteer.context"
 import { Card } from "../components/Card"
@@ -117,19 +117,12 @@ const pdf417Map: Map<string, string> = new Map([
 // Removed - now using getVolunteerTypeDisplayName from utils/volunteerTypes
 
 export const ScanDriversLicense = ({ }) => {
-  const [hasPermission, setHasPermission] = useState<boolean | null>(null)
+  const [permission, requestPermission] = useCameraPermissions()
   const [scanned, setScanned] = useState(false)
   const [volunteerMatches, setVolunteerMatches] = useState<Volunteer[]>([])
   const { styles } = useStyles()
   const { volunteers } = useVolunteers()
   const [dlMatches, setDlMatches] = useState<string[]>([])
-
-  useEffect(() => {
-    ; (async () => {
-      const { status } = await BarCodeScanner.requestPermissionsAsync()
-      setHasPermission(status === "granted")
-    })()
-  }, [])
 
   useEffect(() => {
     const volunteerMatchesIds = volunteerMatches.map((v) => v.mailchimpMemberId)
@@ -175,11 +168,18 @@ export const ScanDriversLicense = ({ }) => {
     return dlMatches.includes(dl?.trim())
   }
 
-  if (hasPermission === null) {
+  if (!permission) {
     return <C4kText>Requesting for camera permission</C4kText>
   }
-  if (hasPermission === false) {
-    return <C4kText>No access to camera</C4kText>
+  if (!permission.granted) {
+    return (
+      <View style={styles.page}>
+        <C4kText>Camera permission required</C4kText>
+        <Pressable style={styles.button} onPress={requestPermission}>
+          <C4kText style={styles.buttonText}>Grant Permission</C4kText>
+        </Pressable>
+      </View>
+    )
   }
 
   const onPress = async (volunteer: Volunteer) => {
@@ -259,7 +259,13 @@ export const ScanDriversLicense = ({ }) => {
           </Card>
         </View>
       </Modal>
-      <BarCodeScanner onBarCodeScanned={scanned ? undefined : handleBarCodeScanned} style={{ position: "absolute", top: 0, left: 0, bottom: 0, right: 0 }} />
+      <CameraView 
+        onBarcodeScanned={scanned ? undefined : handleBarCodeScanned} 
+        barcodeScannerSettings={{
+          barcodeTypes: ["pdf417", "code128", "code39", "code93", "ean13", "ean8", "upc_a", "upc_e"],
+        }}
+        style={{ position: "absolute", top: 0, left: 0, bottom: 0, right: 0 }} 
+      />
     </View>
   )
 }

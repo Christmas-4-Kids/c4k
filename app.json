@@ -35,7 +35,11 @@
     ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "c4k.shoppingEventManager"
+      "bundleIdentifier": "c4k.shoppingEventManager",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera to scan driver's licenses for volunteer check-in.",
+        "UIBackgroundModes": ["remote-notification", "fetch"]
+      }
     },
     "android": {
       "adaptiveIcon": {
