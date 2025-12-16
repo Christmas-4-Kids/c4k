@@ -254,14 +254,16 @@ export const ScanDriversLicense = ({ }) => {
           </Card>
         </View>
       </Modal>
-      <CameraView 
-        facing="back"
-        onBarcodeScanned={scanned ? undefined : handleBarCodeScanned} 
-        barcodeScannerSettings={{
-          barcodeTypes: ["pdf417", "code128", "code39", "code93", "ean13", "ean8", "upc_a", "upc_e"],
-        }}
-        style={{ flex: 1 }} 
-      />
+      {!scanned && (
+        <CameraView 
+          facing="back"
+          onBarcodeScanned={handleBarCodeScanned} 
+          barcodeScannerSettings={{
+            barcodeTypes: ["pdf417", "code128", "code39", "code93", "ean13", "ean8", "upc_a", "upc_e"],
+          }}
+          style={{ flex: 1 }} 
+        />
+      )}
     </View>
   )
 }
