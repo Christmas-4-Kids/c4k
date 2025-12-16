@@ -243,7 +243,8 @@ const syncVolunteersFromMailchimp = async () => {
         querySnapshot.forEach((doc) => {
           // doc.data() is never undefined for query doc snapshots
           const volunteer = doc.data()
-          firebaseVolunteers.set(volunteer.id, volunteer)
+          // Use mailchimpMemberId to match with mailchimp sync
+          firebaseVolunteers.set(volunteer.mailchimpMemberId || doc.id, volunteer)
         })
       }
     })
@@ -263,8 +264,16 @@ const syncVolunteersFromMailchimp = async () => {
 
     console.log(`looping through ${membersInMailchimpNotInFirebase.length} mailchimp members to save to firebase`)
     for (const member of membersInMailchimpNotInFirebase) {
-      const volunteer = createVolunteer(member)
       let documentRef = db.doc("volunteers/" + member.id)
+      // Check if document already exists to preserve checkedIn status
+      const existingDoc = await documentRef.get()
+      const volunteer = createVolunteer(member)
+      
+      // Preserve checkedIn status if document already exists
+      if (existingDoc.exists) {
+        volunteer.checkedIn = existingDoc.data().checkedIn || false
+      }
+      
       documentRef.set(volunteer).then((res) => {
         console.log('set volunteer', volunteer)
       }).catch((err) => {
