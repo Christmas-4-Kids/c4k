@@ -167,7 +167,7 @@ const ChaperoneListCard = (props: ChaperoneListCardProps) => {
         itemHeight={50}
         renderFooter={() => { }}
         renderHeader={() => { }}
-      // keyExtractor={item => item?.mailchimpMemberId}
+        keyExtractor={(item) => item?.mailchimpMemberId}
       />
     </View>
   )
