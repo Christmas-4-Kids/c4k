@@ -139,6 +139,20 @@ exports.updateVolunteerCheckedIn = onCall(async ({ data }) => {
   })
 })
 
+// EMERGENCY: Uncheck all volunteers
+exports.uncheckAllVolunteers = onCall(async () => {
+  const snapshot = await db.collection('volunteers').where('volunteerYear', '==', '2024').get()
+  let unchecked = 0
+
+  for (const doc of snapshot.docs) {
+    await doc.ref.update({ checkedIn: false })
+    unchecked++
+  }
+
+  console.log(`✓ Unchecked ${unchecked} volunteers`)
+  return { success: true, unchecked }
+})
+
 // ONE-TIME FUNCTION: Restore check-ins from backup list
 exports.restoreCheckIns = onCall(async () => {
   const checkedInVolunteers = [
@@ -335,13 +349,14 @@ exports.fetchEmergencyContacts = onCall(async () => {
   return contacts
 })
 
-exports.scheduledFunction = onSchedule("every 5 minutes", async (context) => {
-  try {
-    await syncVolunteersFromMailchimp()
-  } catch (err) {
-    console.log("Something went wrong syncing mailchimp volunteers")
-  }
-})
+// DISABLED: 5-minute sync was causing check-in issues
+// exports.scheduledFunction = onSchedule("every 5 minutes", async (context) => {
+//   try {
+//     await syncVolunteersFromMailchimp()
+//   } catch (err) {
+//     console.log("Something went wrong syncing mailchimp volunteers")
+//   }
+// })
 
 const syncVolunteersFromMailchimp = async () => {
   mailchimp.setConfig({
