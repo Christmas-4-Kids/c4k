@@ -115,12 +115,6 @@ export const ChaperoneList = ({ navigation }: { navigation: NavigationProp<any> 
     searchFilters.notCheckedIn,
     volunteers,
   ])
-  const checkIn = () => {
-    filteredVolunteers.forEach(async (volunteer) => {
-      const data = { checkedIn: true, refId: volunteer.mailchimpMemberId }
-      await updateVolunteerCheckedIn(data)
-    })
-  }
   return (
     <View style={styles.page}>
       <View style={styles.stickyHeader}></View>
@@ -134,7 +128,7 @@ export const ChaperoneList = ({ navigation }: { navigation: NavigationProp<any> 
         <C4kText style={styles.searchResultCountText}>
           {filteredVolunteers.length} OF {volunteers.length}
         </C4kText>
-        <TouchableOpacity onPress={() => checkIn()}>
+        <TouchableOpacity onPress={() => navigation.navigate('Modal')}>
           <View style={styles.upcomingEventButton}>
             <C4kText style={styles.upcomingEventButtonText}>Scan</C4kText>
           </View>
