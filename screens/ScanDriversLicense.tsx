@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react"
-import { View, Text, Pressable, Modal, StyleSheet } from "react-native"
+import { View, Pressable, Modal } from "react-native"
 import { CameraView, useCameraPermissions } from "expo-camera"
 import { useIsFocused } from "@react-navigation/native"
 import { useStyles } from "../context/styles.context"
@@ -8,7 +8,6 @@ import { Card } from "../components/Card"
 import { AntDesign } from "@expo/vector-icons"
 import { updateVolunteerCheckedIn } from "../services/firestore.service"
 import { C4kText } from "../components/C4kText"
-import { getVolunteerTypeDisplayName } from "../utils/volunteerTypes"
 
 const licenseCodeToVolunteerMap: Map<string, string> = new Map([
   ["Given Name", "firstName"],
@@ -115,8 +114,6 @@ const pdf417Map: Map<string, string> = new Map([
   ["ZVA", "Court Restriction Code"],
 ])
 
-// Removed - now using getVolunteerTypeDisplayName from utils/volunteerTypes
-
 export const ScanDriversLicense = ({ }) => {
   const isFocused = useIsFocused()
   const [permission, requestPermission] = useCameraPermissions()
@@ -125,7 +122,7 @@ export const ScanDriversLicense = ({ }) => {
   const { styles } = useStyles()
   const { volunteers } = useVolunteers()
   const [dlMatches, setDlMatches] = useState<string[]>([])
-  
+
   // Reset state when screen loses focus
   useEffect(() => {
     if (!isFocused) {
@@ -153,35 +150,35 @@ export const ScanDriversLicense = ({ }) => {
       const volunteerProperty = licenseCodeToVolunteerMap.get(licenseProperty ?? "")
       volunteerProperties.set(volunteerProperty ?? "", value.toLowerCase().trim())
     }
-    
+
     const firstName = volunteerProperties.get("firstName")
     const lastName = volunteerProperties.get("lastName")
     const dlNumber = volunteerProperties.get("driversLicense")
-    
+
     // Log what we extracted for debugging
     console.log('Extracted from barcode:', { firstName, lastName, dlNumber })
-    
+
     // Safety check: Don't match if we have no valid identifiers
     if (!firstName && !lastName && !dlNumber) {
       console.warn('No valid identifiers extracted from barcode')
       setVolunteerMatches([])
       return
     }
-    
+
     let matches: Volunteer[] = []
     let driversLicenseMatches: any[] | ((prevState: never[]) => never[]) = []
     for (const volunteer of volunteers) {
       // Match by name (both must be present and match)
-      const nameMatch = firstName && lastName && 
-                       volunteer.firstName.toLowerCase() === firstName && 
-                       volunteer.lastNameLower === lastName
-      
+      const nameMatch = firstName && lastName &&
+        volunteer.firstName.toLowerCase() === firstName &&
+        volunteer.lastNameLower === lastName
+
       // Match by DL (must be present and > 2 chars)
-      const dlMatch = dlNumber && dlNumber.length > 2 && 
-                     volunteer.driversLicense?.trim() && 
-                     volunteer.driversLicense.trim().length > 2 && 
-                     volunteer.driversLicense.trim() === dlNumber.trim()
-      
+      const dlMatch = dlNumber && dlNumber.length > 2 &&
+        volunteer.driversLicense?.trim() &&
+        volunteer.driversLicense.trim().length > 2 &&
+        volunteer.driversLicense.trim() === dlNumber.trim()
+
       if (nameMatch || dlMatch) {
         matches = [...matches, volunteer]
         if (dlMatch) {
@@ -189,7 +186,7 @@ export const ScanDriversLicense = ({ }) => {
         }
       }
     }
-    
+
     console.log(`Found ${matches.length} matches`)
     setDlMatches(driversLicenseMatches)
     setVolunteerMatches(matches)
